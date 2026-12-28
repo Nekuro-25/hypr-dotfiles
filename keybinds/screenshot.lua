@@ -1,13 +1,12 @@
 -- =========================================================
--- SCREENSHOT, RECORDING & COLOR PICKER KEYBINDS
+-- SCREENSHOT & COLOR PICKER KEYBINDS
 -- =========================================================
--- Logika ada di scripts/screenshot.sh dan scripts/screenrec.sh
+-- Logika ada di scripts/screenshot.sh
 -- (satu tempat untuk nama file, warna slurp, dan penanganan Esc).
 -- =========================================================
 
 local mainMod = "SUPER"
 local shot = "~/.config/hypr/scripts/screenshot.sh"
-local rec = "~/.config/hypr/scripts/screenrec.sh"
 
 local binds = {
 	{ "PRINT", shot .. " full", "Screenshot: full screen (save + copy)" },
@@ -15,10 +14,6 @@ local binds = {
 	{ mainMod .. " + SHIFT + S", shot .. " area", "Screenshot: area to clipboard" },
 	{ mainMod .. " + SHIFT + PRINT", shot .. " area-save", "Screenshot: area, save + copy" },
 	{ mainMod .. " + ALT + S", shot .. " annotate", "Screenshot: area with annotation" },
-
-	-- Screen recording (toggle: tekan lagi untuk berhenti)
-	{ mainMod .. " + CTRL + R", rec .. " area", "Record screen: area (toggle)" },
-	{ mainMod .. " + CTRL + SHIFT + R", rec .. " full", "Record screen: full (toggle)" },
 
 	-- Color picker → clipboard
 	{

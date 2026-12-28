@@ -10,8 +10,8 @@
 -- aplikasi cukup di satu tempat.
 --
 -- Catatan: hl.exec_cmd melacak PID proses. Aplikasi yang melakukan
--- fork (Discord/Spotify kadang) bisa lolos — itu sebabnya rules/windows.lua
--- tetap punya rule cadangan untuk keduanya.
+-- fork (Discord kadang) bisa lolos — itu sebabnya rules/windows.lua
+-- tetap punya rule cadangan untuk Discord.
 -- =========================================================
 
 local apps = require("config.apps")
@@ -26,5 +26,4 @@ hl.on("hyprland.start", function()
 	hl.exec_cmd(apps.terminal, { workspace = "2 silent" })
 	hl.exec_cmd(apps.terminal, { workspace = "3 silent" })
 	hl.exec_cmd("discord", { workspace = "9 silent" })
-	hl.exec_cmd("spotify-launcher", { workspace = "10 silent" })
 end)

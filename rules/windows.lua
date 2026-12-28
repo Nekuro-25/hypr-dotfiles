@@ -49,7 +49,7 @@ rule({
 -- hl.exec_cmd(..., { workspace = "N silent" }) di config/autostart.lua.
 --
 -- Rule di bawah hanya cadangan untuk aplikasi yang melakukan fork
--- (PID-nya tidak terlacak) dan juga berlaku bila Discord/Spotify
+-- (PID-nya tidak terlacak) dan juga berlaku bila Discord
 -- dibuka manual belakangan. "silent" = fokus tidak berpindah.
 --
 -- Sengaja TIDAK ada rule global untuk kitty/firefox: rule semacam itu
@@ -61,13 +61,6 @@ rule({
 	name = "workspace-discord",
 	match = { class = "^(discord)$" },
 	workspace = "9 silent",
-})
-
--- Workspace 10: Spotify
-rule({
-	name = "workspace-spotify",
-	match = { class = "^(spotify|spotify-launcher)$" },
-	workspace = "10 silent",
 })
 
 -- =========================================================

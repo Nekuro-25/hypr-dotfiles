@@ -2,7 +2,7 @@
 # =========================================================
 # AUTOSTART — daemon & service saja
 # =========================================================
-# Aplikasi (firefox, kitty, discord, spotify) diluncurkan dari
+# Aplikasi (firefox, kitty, discord) diluncurkan dari
 # config/autostart.lua lewat hl.exec_cmd(..., { workspace = "N silent" }).
 # (Sintaks lama `hyprctl dispatch exec "[workspace N silent] ..."`
 #  tidak berlaku di Hyprland 0.55+ yang memakai config Lua.)
@@ -44,5 +44,5 @@ start wl-clip-persist --clipboard regular
 # Polkit agent (dialog password untuk aplikasi yang butuh root)
 systemctl --user start hyprpolkitagent.service 2>/dev/null || true
 
-# 3. Pastikan direktori screenshot & rekaman ada
-mkdir -p "$HOME/Pictures/Screenshots" "$HOME/Videos/Recordings"
+# 3. Pastikan direktori screenshot ada
+mkdir -p "$HOME/Pictures/Screenshots"
