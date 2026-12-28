@@ -64,8 +64,8 @@ hl.config({
 		rounding_power = theme.rounding_power,
 
 		-- Opacity
-		-- Kitty sudah punya background_opacity = 0.88. Kalau inactive_opacity
-		-- < 1.0, transparansi menumpuk (0.88 x 0.92 ~ 0.81) dan Firefox/video
+		-- Kitty sudah punya background_opacity = 0.95. Kalau inactive_opacity
+		-- < 1.0, transparansi menumpuk (0.95 x 0.92 ~ 0.87) dan Firefox/video
 		-- ikut tembus pandang. Jadi opacity dibiarkan 1.0 dan fokus ditandai
 		-- dengan border, glow, dan dim_inactive yang tipis di bawah.
 		active_opacity = 1.00,

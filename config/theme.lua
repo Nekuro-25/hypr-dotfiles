@@ -63,8 +63,8 @@ local theme = {
 	border_gradient = border_gradient,
 
 	-- Geometri
-	gaps_in = 5,
-	gaps_out = 14,
+	gaps_in = 4,
+	gaps_out = 8,
 	rounding = 12,
 	rounding_power = 3, -- 2 = lingkaran biasa, >2 = sudut "squircle" ala iOS
 	border_size = 2,

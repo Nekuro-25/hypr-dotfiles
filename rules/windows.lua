@@ -63,6 +63,23 @@ rule({
 	workspace = "9 silent",
 })
 
+-- Workspace 3: editor & project manager Godot (X11 dan Wayland)
+rule({
+	name = "workspace-godot",
+	match = { class = "^(Godot|org\\.godotengine\\..*)$" },
+	workspace = "3",
+})
+
+-- Workspace 4: game yang sedang diuji. Class = "config/name" di project.godot;
+-- tambahkan game lain dengan pemisah "|".
+rule({
+	name = "workspace-game-test",
+	match = { class = "^(Bullet Hell Boss Rush)$" },
+	workspace = "4",
+	float = true,
+	center = true,
+})
+
 -- =========================================================
 -- FUNCTIONAL FLOAT RULES
 -- =========================================================

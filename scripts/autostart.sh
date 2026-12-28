@@ -34,6 +34,7 @@ start mako
 start swayosd-server
 # fcitx5 dijalankan systemd (app-org.fcitx.Fcitx5@autostart.service)
 start hypridle
+start hyprsunset                # warna hangat malam hari (hyprsunset.conf)
 
 # Clipboard: riwayat (maks 750 entri) + persist agar isi clipboard
 # tidak hilang saat aplikasi sumber ditutup (wl-clip-persist opsional)
