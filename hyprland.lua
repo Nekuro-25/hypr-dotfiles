@@ -44,6 +44,7 @@ local modules = {
 	"keybinds.notifications",
 	"keybinds.clipboard",
 	"keybinds.scratchpad",
+	"keybinds.notescratch", -- SUPER + O / ALT + N / SHIFT + O
 	"keybinds.menus", -- SUPER + X / S / N / B / F1 (menu Rofi + cheat sheet)
 	"keybinds.gamemode", -- SUPER + F10 (matikan animasi/blur)
 

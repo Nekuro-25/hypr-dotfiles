@@ -157,3 +157,18 @@ rule({
 	float = true,
 	center = true,
 })
+
+-- =========================================================
+-- NOTESCRATCH STICKY
+-- =========================================================
+-- Float + pin (muncul di semua workspace), pojok kanan atas.
+-- Ukuran & posisi akhir diatur aplikasi lewat hyprctl (mengikuti isi teks
+-- dan area di bawah Waybar); move/size di sini hanya posisi awal.
+rule({
+	name = "float-notescratch-sticky",
+	match = { title = "^(NoteScratch Sticky)$" },
+	float = true,
+	pin = true,
+	size = { 340, 140 },
+	move = { "(monitor_w-window_w-14)", "14" },
+})
