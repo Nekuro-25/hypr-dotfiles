@@ -18,7 +18,7 @@ flock -n 9 || exit 0 # masih menyambungkan dari tekanan sebelumnya
 while read -r _ mac _; do
     is_audio "$mac" || continue
     name=$(name_of "$mac")
-    bluetoothctl disconnect "$mac" >/dev/null 2>&1 && say "TWS terputus" "$name"
+    bluetoothctl disconnect "$mac" >/dev/null 2>&1 && say "COMPANION LEFT" "$name terputus"
     exit 0
 done < <(bluetoothctl devices Connected)
 
@@ -26,14 +26,14 @@ bluetoothctl power on >/dev/null 2>&1
 last=$(cat "$last_file" 2>/dev/null)
 mapfile -t macs < <({ [[ -n "$last" ]] && echo "$last"; bluetoothctl devices Paired | awk '{print $2}'; } | awk '!seen[$0]++')
 
-say "TWS" "Menyambungkan..."
+say "CALLING COMPANION" "Menyambungkan TWS..."
 for mac in "${macs[@]}"; do
     is_audio "$mac" || continue
     if timeout 12 bluetoothctl connect "$mac" 2>&1 | grep -q 'Connection successful'; then
         echo "$mac" >"$last_file"
-        say "TWS tersambung" "$(name_of "$mac")"
+        say "COMPANION JOINED" "$(name_of "$mac") tersambung"
         exit 0
     fi
 done
-say "TWS tidak ditemukan" "Pastikan TWS sudah dikeluarkan dari kotaknya"
+say "COMPANION NOT FOUND" "Pastikan TWS sudah dikeluarkan dari kotaknya"
 exit 1

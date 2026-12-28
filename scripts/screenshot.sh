@@ -30,25 +30,25 @@ case "$1" in
 full)
 	grim "$file" || exit 1
 	wl-copy <"$file"
-	notify "Screenshot saved" "Full screen captured" "$file"
+	notify "ITEM OBTAINED" "Screenshot layar penuh tersimpan" "$file"
 	;;
 window)
 	geo=$(hyprctl activewindow -j | jq -r 'select(.address != null) | "\(.at[0]),\(.at[1]) \(.size[0])x\(.size[1])"')
 	[ -n "$geo" ] || exit 0
 	grim -g "$geo" "$file" || exit 1
 	wl-copy <"$file"
-	notify "Screenshot saved" "Active window captured" "$file"
+	notify "ITEM OBTAINED" "Screenshot jendela tersimpan" "$file"
 	;;
 area)
 	geo=$(pick_area) || exit 0
 	grim -g "$geo" - | wl-copy || exit 1
-	notify "Screenshot copied" "Area copied to clipboard"
+	notify "ITEM OBTAINED" "Screenshot area disalin ke clipboard"
 	;;
 area-save)
 	geo=$(pick_area) || exit 0
 	grim -g "$geo" "$file" || exit 1
 	wl-copy <"$file"
-	notify "Screenshot saved" "Area captured" "$file"
+	notify "ITEM OBTAINED" "Screenshot area tersimpan" "$file"
 	;;
 annotate)
 	geo=$(pick_area) || exit 0

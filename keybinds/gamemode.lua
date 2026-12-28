@@ -31,7 +31,7 @@ local function toggle()
 				shadow = { enabled = false },
 			},
 		})
-		notify("Game mode ON", "Animasi, blur, shadow, dan gap dimatikan")
+		notify("HUNT MODE ON", "Animasi, blur, shadow, dan gap dimatikan")
 	else
 		hl.config({
 			animations = { enabled = true },
@@ -47,7 +47,7 @@ local function toggle()
 				shadow = { enabled = theme.shadow_enabled },
 			},
 		})
-		notify("Game mode OFF", "Tampilan dikembalikan")
+		notify("HUNT MODE OFF", "Tampilan dikembalikan")
 	end
 end
 

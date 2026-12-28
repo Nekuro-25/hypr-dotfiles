@@ -31,6 +31,6 @@ hl.bind(
 )
 
 -- SUPER + SHIFT + PERIOD → Clear clipboard history
-hl.bind(mainMod .. " + SHIFT + PERIOD", hl.dsp.exec_cmd("cliphist wipe && notify-send 'Clipboard' 'History cleared'"), {
+hl.bind(mainMod .. " + SHIFT + PERIOD", hl.dsp.exec_cmd("cliphist wipe && notify-send -a Clipboard 'ITEM POUCH EMPTIED' 'Riwayat clipboard dihapus'"), {
 	description = "Clear clipboard history",
 })
