@@ -2,7 +2,7 @@
 # =========================================================
 # AUTOSTART — daemon & service saja
 # =========================================================
-# Aplikasi (firefox, kitty, discord) diluncurkan dari
+# Aplikasi (firefox, kitty) diluncurkan dari
 # config/autostart.lua lewat hl.exec_cmd(..., { workspace = "N silent" }).
 # (Sintaks lama `hyprctl dispatch exec "[workspace N silent] ..."`
 #  tidak berlaku di Hyprland 0.55+ yang memakai config Lua.)
