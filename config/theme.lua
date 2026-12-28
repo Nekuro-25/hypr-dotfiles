@@ -55,6 +55,7 @@ local theme = {
 	accent = "rgba(5d80e4ff)", -- azure (biru utama; selaras navy wallpaper)
 	accent_hi = "rgba(8fa8f2ff)", -- periwinkle
 	accent2 = "rgba(a8c4ffff)", -- biru es
+	violet = "rgba(8b78dcff)", -- ungu wallpaper (dicerahkan agar terlihat di navy)
 
 	-- Border jendela. Inactive sengaja OPAK: border transparan di atas
 	-- latar yang di-blur tampak keruh/"berkabut".

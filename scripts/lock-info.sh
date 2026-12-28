@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # =========================================================
 # INFO LOCK SCREEN — dipakai label di hyprlock.conf
-# Pemakaian: lock-info.sh battery | music
+# Pemakaian: lock-info.sh battery | music [panjang maks]
 # =========================================================
 
 case "$1" in
@@ -21,7 +21,8 @@ music)
     [[ "$(playerctl status 2>/dev/null)" == Playing ]] || exit 0
     text=$(playerctl metadata --format '{{title}} - {{artist}}' 2>/dev/null)
     text=${text% - }
-    (( ${#text} > 50 )) && text="${text:0:49}…"
+    max=${2:-50}
+    (( ${#text} > max )) && text="${text:0:max-1}…"
     # Judul dibaca sebagai Pango markup: escape karakter khusus
     text=${text//&/\&amp;}; text=${text//</\&lt;}; text=${text//>/\&gt;}
     printf '%s  %s\n' $'\uf001' "$text"

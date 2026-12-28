@@ -5,7 +5,7 @@
 local theme = require("config.theme")
 
 -- Warna border aktif: gradien atau solid (lihat config/theme.lua)
-local active_colors = theme.border_gradient and { theme.accent, theme.accent2 } or { theme.accent, theme.accent }
+local active_colors = theme.border_gradient and { theme.violet, theme.accent2 } or { theme.accent, theme.accent }
 
 -- Opsi tambahan dipasang lewat try() (pcall, lihat config/lib.lua)
 local try = require("config.lib").config
@@ -41,7 +41,7 @@ hl.config({
 			monitor_gap = 10,
 		},
 
-		-- Border colors: azure -> ice blue gradient on the focused window
+		-- Border colors: violet -> ice blue gradient on the focused window
 		col = {
 			active_border = {
 				colors = active_colors,
