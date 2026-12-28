@@ -25,6 +25,16 @@ hl.bind(mainMod .. " + F", hl.dsp.window.fullscreen(), {
 	description = "Toggle fullscreen",
 })
 
+-- SUPER + M → Maximize (Waybar tetap terlihat)
+hl.bind(mainMod .. " + M", hl.dsp.window.fullscreen({ mode = "maximized" }), {
+	description = "Toggle maximize (keep bar)",
+})
+
+-- SUPER + C → Posisikan jendela floating ke tengah
+hl.bind(mainMod .. " + C", hl.dsp.window.center(), {
+	description = "Center floating window",
+})
+
 -- SUPER + P → Toggle pseudo tile
 hl.bind(mainMod .. " + P", hl.dsp.window.pseudo(), {
 	description = "Toggle pseudo tile",

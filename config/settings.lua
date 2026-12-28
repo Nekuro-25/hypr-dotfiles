@@ -7,15 +7,8 @@ local theme = require("config.theme")
 -- Warna border aktif: gradien atau solid (lihat config/theme.lua)
 local active_colors = theme.border_gradient and { theme.accent, theme.accent2 } or { theme.accent, theme.accent }
 
--- Opsi tambahan dipasang lewat try(): kalau satu opsi tidak dikenali
--- versi Hyprland-mu, hanya grup itu yang dilewati (tercatat di log),
--- bukan seluruh config.
-local function try(tbl)
-	local ok, err = pcall(hl.config, tbl)
-	if not ok then
-		print("[settings] opsi dilewati: " .. tostring(err))
-	end
-end
+-- Opsi tambahan dipasang lewat try() (pcall, lihat config/lib.lua)
+local try = require("config.lib").config
 
 -- =========================================================
 -- INTI
@@ -40,6 +33,13 @@ hl.config({
 		resize_on_border = true,
 		extend_border_grab_area = 15,
 		hover_icon_on_border = true,
+
+		-- Jendela floating "menempel" ke tepi jendela lain / layar saat digeser
+		snap = {
+			enabled = true,
+			window_gap = 10,
+			monitor_gap = 10,
+		},
 
 		-- Border colors: azure -> ice blue gradient on the focused window
 		col = {
@@ -74,6 +74,7 @@ hl.config({
 		-- Redupkan jendela tidak fokus sedikit saja
 		dim_inactive = theme.dim_inactive,
 		dim_strength = 0.08,
+		dim_special = 0.3, -- scratchpad: latar digelapkan agar terasa "mengambang"
 
 		-- Blur (set enabled = false if it hurts performance)
 		blur = {
@@ -83,7 +84,9 @@ hl.config({
 			vibrancy = 0.17,
 			noise = 0.015,
 			brightness = 0.9,
-			popups = true,
+			popups = false, -- blur menu/popup aplikasi: beban GPU, nyaris tak terlihat
+			ignore_opacity = true,
+			new_optimizations = true,
 		},
 
 		-- Bayangan: diatur oleh gaya di config/theme.lua (flat = mati)
@@ -122,20 +125,9 @@ hl.config({
 	dwindle = {
 		-- Preserve split orientation when possible
 		preserve_split = true,
-	},
-})
 
--- =========================================================
--- MASTER
--- =========================================================
--- Layout alternatif. Dwindle tetap default.
--- NOTE: belum ada keybind untuk berpindah ke layout ini,
--- jadi blok ini baru aktif kalau kamu menambahkan caranya.
--- =========================================================
-
-hl.config({
-	master = {
-		new_status = "master",
+		-- Jendela baru selalu muncul di kanan/bawah (lebih bisa ditebak)
+		force_split = 2,
 	},
 })
 
@@ -143,44 +135,15 @@ hl.config({
 -- TAMBAHAN (dilindungi pcall)
 -- =========================================================
 
--- Jendela floating "menempel" ke tepi jendela lain / layar saat digeser
-try({
-	general = {
-		snap = {
-			enabled = true,
-			window_gap = 10,
-			monitor_gap = 10,
-		},
-	},
-})
-
--- Dwindle: jendela baru selalu muncul di kanan/bawah (lebih bisa ditebak)
--- Catatan: special_scale_factor telah dihapus karena deprecated di Hyprland 0.57+
-try({
-	dwindle = {
-		force_split = 2,
-	},
-})
-
--- Dekorasi: scratchpad menggelapkan latar sedikit agar terasa "mengambang"
-try({
-	decoration = {
-		dim_special = 0.3,
-		blur = {
-			ignore_opacity = true,
-			new_optimizations = true,
-		},
-	},
-})
-
--- Misc: animasi resize/drag manual, anti-flash hitam, pemulihan lockscreen
+-- Misc: anti-flash hitam, pemulihan lockscreen. Animasi resize/drag manual
+-- dimatikan supaya jendela langsung mengikuti kursor.
 try({
 	misc = {
 		font_family = theme.font,
 		background_color = theme.bg,
 		disable_splash_rendering = true,
-		animate_manual_resizes = true,
-		animate_mouse_windowdragging = true,
+		animate_manual_resizes = false,
+		animate_mouse_windowdragging = false,
 		allow_session_lock_restore = true, -- hyprlock crash -> bisa dipulihkan, bukan layar terbuka
 	},
 })

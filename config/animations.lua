@@ -3,7 +3,7 @@
 -- =========================================================
 -- Karakter: jendela baru "memantul" halus (overshoot), semua
 -- gerakan lain berhenti mulus (ease-out), layer (Rofi/OSD)
--- muncul dengan fade. Satuan speed = 100 ms (5 = 0,5 detik).
+-- muncul dengan fade. Satuan speed = 100 ms (3 = 0,3 detik).
 --
 -- Sengaja TIDAK memakai "borderangle" (gradien border berputar
 -- terus): memaksa render ulang konstan dan boros baterai.
@@ -49,37 +49,37 @@ end
 
 -- Global (fallback untuk leaf yang tidak diatur di bawah)
 -- "default" = bezier bawaan Hyprland (0.00, 0.75, 0.15, 1.00)
-anim("global", 8, "default")
+anim("global", 5, "default")
 
 -- ---------------------------------------------------------
 -- WINDOWS
 -- ---------------------------------------------------------
-anim("windows", 5, "easeOutQuint")
-anim("windowsIn", 5, "overshoot", "popin 80%") -- jendela baru: pop + pantul halus
-anim("windowsOut", 3.5, "easeOutQuint", "popin 85%") -- tutup: mengecil cepat
-anim("windowsMove", 4.5, "easeOutExpo") -- geser/resize/relayout: meluncur mulus
+anim("windows", 3, "easeOutQuint")
+anim("windowsIn", 3, "overshoot", "popin 80%") -- jendela baru: pop + pantul halus
+anim("windowsOut", 2.5, "easeOutQuint", "popin 85%") -- tutup: mengecil cepat
+anim("windowsMove", 3, "easeOutExpo") -- geser/resize/relayout: meluncur mulus
 
 -- ---------------------------------------------------------
 -- FADE
 -- ---------------------------------------------------------
-anim("fade", 5, "almostLinear")
-anim("fadeIn", 4, "almostLinear")
-anim("fadeOut", 3.5, "almostLinear")
-anim("fadeSwitch", 5, "almostLinear") -- pergantian fokus
-anim("fadeShadow", 5, "almostLinear")
-anim("fadeDim", 5, "easeOutQuint") -- dim_inactive berubah mulus
-anim("fadeLayers", 4, "almostLinear")
+anim("fade", 3, "almostLinear")
+anim("fadeIn", 2.5, "almostLinear")
+anim("fadeOut", 2.5, "almostLinear")
+anim("fadeSwitch", 3, "almostLinear") -- pergantian fokus
+anim("fadeShadow", 3, "almostLinear")
+anim("fadeDim", 3, "easeOutQuint") -- dim_inactive berubah mulus
+anim("fadeLayers", 2.5, "almostLinear")
 
 -- ---------------------------------------------------------
 -- BORDER
 -- ---------------------------------------------------------
-anim("border", 7, "easeOutQuint") -- transisi warna saat fokus pindah
+anim("border", 4, "easeOutQuint") -- transisi warna saat fokus pindah
 
 -- ---------------------------------------------------------
 -- WORKSPACES
 -- ---------------------------------------------------------
-anim("workspaces", 5, "easeOutExpo", "slidefade 20%") -- geser + fade
-anim("specialWorkspace", 5, "easeOutExpo", "slidefadevert 20%") -- scratchpad turun dari atas
+anim("workspaces", 3, "easeOutExpo", "slidefade 20%") -- geser + fade
+anim("specialWorkspace", 3, "easeOutExpo", "slidefadevert 20%") -- scratchpad turun dari atas
 
 -- ---------------------------------------------------------
 -- LAYERS (Rofi, Waybar, Mako, SwayOSD)
@@ -87,5 +87,5 @@ anim("specialWorkspace", 5, "easeOutExpo", "slidefadevert 20%") -- scratchpad tu
 -- Memakai "fade", BUKAN "popin": area blur layer tidak ikut mengecil,
 -- sehingga popin + blur menampilkan bingkai keruh yang melebar di
 -- sekeliling Rofi/OSD saat muncul.
-anim("layers", 4, "easeOutQuint", "fade")
-anim("layersOut", 3, "easeOutQuint", "fade")
+anim("layers", 2.5, "easeOutQuint", "fade")
+anim("layersOut", 2, "easeOutQuint", "fade")

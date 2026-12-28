@@ -12,12 +12,7 @@
 -- cocok dengan versi Hyprland-mu tidak menggagalkan yang lain.
 -- =========================================================
 
-local function rule(t)
-	local ok, err = pcall(hl.layer_rule, t)
-	if not ok then
-		print("[layers] rule '" .. tostring(t.name) .. "' dilewati: " .. tostring(err))
-	end
-end
+local rule = require("config.lib").layer_rule
 
 -- Waybar (termasuk tooltip dan power menu)
 rule({

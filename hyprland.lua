@@ -25,7 +25,7 @@ end
 
 local modules = {
 	-- Core configuration
-	"config.environment",
+	-- (config/environment.lua hanya referensi; env aktif ada di ~/.config/uwsm)
 	"config.apps",
 	"config.autostart",
 	"config.settings",

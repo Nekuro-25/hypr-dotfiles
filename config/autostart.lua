@@ -17,7 +17,7 @@
 local apps = require("config.apps")
 
 hl.on("hyprland.start", function()
-	-- Daemon: dbus env, wallpaper, waybar, mako, swayosd, fcitx5, cliphist, hypridle, polkit
+	-- Daemon: dbus env, wallpaper, waybar, mako, swayosd, cliphist, hypridle, polkit
 	hl.exec_cmd("~/.config/hypr/scripts/autostart.sh")
 
 	-- Aplikasi (urutan layout: lihat keybinds/workspace.lua)

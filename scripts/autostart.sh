@@ -32,7 +32,7 @@ start hyprpaper                 # wallpaper lebih dulu: tidak ada kedipan hitam
 start waybar
 start mako
 start swayosd-server
-start fcitx5 -d
+# fcitx5 dijalankan systemd (app-org.fcitx.Fcitx5@autostart.service)
 start hypridle
 
 # Clipboard: riwayat (maks 750 entri) + persist agar isi clipboard

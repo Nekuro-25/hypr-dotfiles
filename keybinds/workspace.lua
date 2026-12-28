@@ -20,6 +20,7 @@ local workspaces = {
 
 -- SUPER + 1..9 / 0 → Focus workspace
 -- SUPER + SHIFT + 1..9 / 0 → Move window
+-- SUPER + ALT + 1..9 / 0 → Move window tanpa ikut pindah
 for i = 1, 10 do
 	local key = i % 10
 
@@ -40,6 +41,17 @@ for i = 1, 10 do
 		}),
 		{
 			description = "Move window to workspace " .. i .. " (" .. workspaces[i] .. ")",
+		}
+	)
+
+	hl.bind(
+		mainMod .. " + ALT + " .. key,
+		hl.dsp.window.move({
+			workspace = i,
+			follow = false,
+		}),
+		{
+			description = "Send window to workspace " .. i .. " (stay here)",
 		}
 	)
 end

@@ -9,6 +9,7 @@ local apps = {
 	terminal = "kitty",
 	fileManager = "thunar",
 	browser = "firefox",
+	audio = "pavucontrol",
 	menu = "pkill -x rofi || rofi -show drun", -- tekan lagi untuk menutup
 }
 

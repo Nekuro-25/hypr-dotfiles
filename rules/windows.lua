@@ -6,12 +6,7 @@
 -- yang dilewati (tercatat di log), bukan seluruh file.
 -- =========================================================
 
-local function rule(t)
-	local ok, err = pcall(hl.window_rule, t)
-	if not ok then
-		print("[windows] rule '" .. tostring(t.name) .. "' dilewati: " .. tostring(err))
-	end
-end
+local rule = require("config.lib").window_rule
 
 -- =========================================================
 -- GLOBAL

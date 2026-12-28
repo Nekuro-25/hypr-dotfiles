@@ -22,6 +22,10 @@ hl.bind(mainMod .. " + W", hl.dsp.exec_cmd(app(apps.browser)), {
 	description = "Open browser",
 })
 
+hl.bind(mainMod .. " + A", hl.dsp.exec_cmd(app(apps.audio)), {
+	description = "Open audio mixer",
+})
+
 hl.bind(mainMod .. " + Space", hl.dsp.exec_cmd(apps.menu), {
 	description = "Open application launcher",
 })
