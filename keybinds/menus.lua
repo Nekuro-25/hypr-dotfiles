@@ -27,6 +27,11 @@ hl.bind(mainMod .. " + B", hl.dsp.exec_cmd(menus .. "/bluetooth-menu.sh"), {
 	description = "Bluetooth menu",
 })
 
+-- SUPER + SHIFT + B → Sambung/putus TWS tanpa menu
+hl.bind(mainMod .. " + SHIFT + B", hl.dsp.exec_cmd("~/.config/hypr/scripts/tws.sh"), {
+	description = "Connect/disconnect earbuds",
+})
+
 -- SUPER + F1 → Cheat sheet semua keybind (dibaca otomatis dari config)
 hl.bind(mainMod .. " + F1", hl.dsp.exec_cmd("~/.config/hypr/scripts/keybinds-help.sh"), {
 	description = "Show keybind cheat sheet",

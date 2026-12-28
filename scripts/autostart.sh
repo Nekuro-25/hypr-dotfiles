@@ -34,6 +34,7 @@ start mako
 start swayosd-server
 # fcitx5 dijalankan systemd (app-org.fcitx.Fcitx5@autostart.service)
 start hypridle
+start "$HOME/.config/hypr/scripts/tws-watch.sh"   # jeda musik saat TWS terputus
 start hyprsunset                # warna hangat malam hari (hyprsunset.conf)
 
 # Clipboard: riwayat (maks 750 entri) + persist agar isi clipboard

@@ -2,6 +2,11 @@
 -- MEDIA KEYBINDS
 -- =========================================================
 
+-- SUPER + SHIFT + M → Pemutar musik (rmpc, workspace 10)
+hl.bind("SUPER + SHIFT + M", hl.dsp.exec_cmd("~/.config/hypr/scripts/music.sh"), {
+    description = "Open music player",
+})
+
 -- Next track
 hl.bind("XF86AudioNext", hl.dsp.exec_cmd("playerctl next"), {
     locked = true,

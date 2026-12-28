@@ -63,6 +63,13 @@ rule({
 	workspace = "9 silent",
 })
 
+-- Workspace 10: pemutar musik (scripts/music.sh)
+rule({
+	name = "workspace-music",
+	match = { class = "^(rmpc)$" },
+	workspace = "10",
+})
+
 -- Workspace 3: editor & project manager Godot (X11 dan Wayland)
 rule({
 	name = "workspace-godot",
