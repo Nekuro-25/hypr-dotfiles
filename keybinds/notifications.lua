@@ -18,6 +18,6 @@ hl.bind(mainMod .. " + SHIFT + COMMA", hl.dsp.exec_cmd("makoctl dismiss --all"),
 })
 
 -- SUPER + ALT + COMMA → Toggle do-not-disturb mode
-hl.bind(mainMod .. " + ALT + COMMA", hl.dsp.exec_cmd("makoctl mode -t dnd"), {
+hl.bind(mainMod .. " + ALT + COMMA", hl.dsp.exec_cmd("makoctl mode -t dnd; pkill -RTMIN+9 -x waybar"), {
     description = "Toggle do-not-disturb",
 })
